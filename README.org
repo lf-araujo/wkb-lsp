@@ -1,0 +1,21 @@
+#+title: wkb-lsp
+
+Language servers for [[https://github.com/lf-araujo/wkbenchless][wkbenchless]]:
+completion as you type, in a popup, for R, Python and Nim -- and any server you
+register.
+
+Typing never waits for a server: a request goes out only after a short pause in
+typing (=gLspDelay=, 0.15 s), and its reply is shown only if the word you are
+typing still matches. A server starts in the background the first time you edit
+its language. If it cannot start, the status bar says how to install it, once,
+and it is not tried again on every keystroke; =M-x complete= (=C-Space=) asks at
+once and retries a server that failed.
+
+| Language | Server command                            | Install                               |
+|----------+-------------------------------------------+---------------------------------------|
+| R        | =R --no-echo -e 'languageserver::run()'=  | in R: =install.packages("languageserver")= |
+| Python   | =pylsp=                                   | =pip install python-lsp-server=       |
+| Nim      | =nimlangserver=                           | =nimble install nimlangserver=        |
+
+More: =gLspServers["julia"] = "julia --startup-file=no -e 'using LanguageServer; runserver()'"=
+from a package of your own.

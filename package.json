@@ -1,0 +1,8 @@
+{
+  "name": "wkb-lsp",
+  "version": "0.1.0",
+  "description": "Language servers: completion as you type for R, Python, Nim and any server you register",
+  "kind": "native",
+  "entry": "lsp.nim",
+  "requires": []
+}
