@@ -152,7 +152,9 @@ proc lspTick*(app: var App) =
   asked = (editSerial, app.ed.currentLine.int)
 
 proc lspComplete(app: var App) =
-  ## M-x complete (C-Space): ask now, starting (or retrying) the server.
+  ## Show completions at the cursor now (C-Space), from the language server
+  ## for the file's language; starts it, or retries one that failed. They
+  ## also come by themselves as you type.
   if app.docLang.len == 0:
     app.msg = "no LSP language (open a source file)"; return
   let c = clientFor(app, app.docLang, explicit = true)
