@@ -1,8 +1,23 @@
 #+title: wkb-lsp
 
 Language servers for [[https://github.com/lf-araujo/wkbenchless][wkbenchless]]:
-completion as you type, in a popup, for R, Python and Nim -- and any server you
-register.
+completion as you type, problems marked as you write, hover, go to definition,
+references and formatting, for R, Python and Nim -- and any server you register.
+
+| Key             | Command               | What it does                                        |
+|-----------------+-----------------------+-----------------------------------------------------|
+| =C-Space=       | complete              | completions at the caret                            |
+| =M-.= / =F12=   | lsp-definition        | go to the definition of the name at the caret       |
+| =M-,=           | lsp-back              | back to where you jumped from                       |
+| =S-F12=         | lsp-references        | every use of the name, each a link                  |
+| =C-c h=         | lsp-hover             | its signature in the status bar; again: all of it   |
+| =C-c ==         | lsp-format            | reformat the buffer (R: styler); =C-z= undoes       |
+| =M-n= / =M-p=   | lsp-next/prev-diagnostic | the next / previous problem in the file          |
+|                 | lsp-diagnostics       | every problem reported, linked                      |
+
+Problems (R: lintr) are marked in the gutter beside the line numbers, and the
+status bar says what is wrong when the caret comes onto one. The file goes to
+the server again once typing pauses (=gLspSyncDelay=, 0.6 s).
 
 Typing never waits for a server: a request goes out only after a short pause in
 typing (=gLspDelay=, 0.15 s), and its reply is shown only if the word you are
